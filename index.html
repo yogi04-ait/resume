@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yogesh Aithani - Valuation Analyst Candidate</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutrals -->
+    <!-- Application Structure Plan: A single-page, narrative-driven portfolio website structure. It flows from a high-level summary to interactive skills, detailed project case studies, and a visual career timeline. This was chosen over a simple document or dashboard to tell a compelling story about a career transition, guiding the recruiter through the candidate's journey and proving their capabilities in an engaging, modern format. -->
+    <!-- Visualization & Content Choices: Resume Info: Tata Steel Project Valuation -> Goal: Compare valuation methods -> Viz: Bar Chart -> Interaction: Static display of valuation ranges -> Justification: Visually reinforces the project's analytical outcome, making the data more impactful than text alone. -> Library: Chart.js/Canvas. Resume Info: Career History -> Goal: Organize chronologically -> Viz: Vertical Timeline -> Interaction: Visual flow, hover effects -> Justification: Clearly illustrates the career transition path from tech to finance in an intuitive format. -> Library/Method: HTML/CSS/Tailwind. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFBF7;
+            color: #333D4B;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            width: 1rem;
+            height: 1rem;
+            background-color: #3B82F6;
+            border-radius: 9999px;
+            left: -2.75rem;
+            top: 0.25rem;
+            border: 4px solid #FDFBF7;
+        }
+        .timeline-line {
+            position: absolute;
+            left: -2.25rem;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: #DBEAFE;
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <div class="container mx-auto px-6 py-12 md:py-20 max-w-5xl">
+
+        <header class="text-center mb-16 md:mb-24">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-800">Yogesh Aithani</h1>
+            <p class="mt-3 text-lg md:text-xl text-blue-600 font-medium">Aspiring Valuation Analyst</p>
+            <div class="mt-6 flex justify-center items-center space-x-6 text-sm text-gray-600">
+                <span>New Delhi, Delhi</span>
+                <span>|</span>
+                <a href="mailto:yogesh_aithani@outlook.com" class="hover:text-blue-600 transition">yogesh_aithani@outlook.com</a>
+                <span>|</span>
+                <a href="https://www.linkedin.com/in/yogesh-aithani-064b591a4/" target="_blank" class="hover:text-blue-600 transition">LinkedIn</a>
+            </div>
+        </header>
+
+        <section id="summary" class="mb-16 md:mb-24">
+            <h2 class="text-3xl font-bold text-center mb-4 text-gray-800">Professional Summary</h2>
+            <p class="max-w-3xl mx-auto text-center text-gray-600 leading-relaxed">
+                Analytical professional with a background in software development and strong quantitative, problem-solving, and research skills. Experienced in working with large datasets, preparing reports, and collaborating with stakeholders to deliver data-driven solutions. Currently transitioning into financial valuation with hands-on experience in Excel modeling, market research, and business analysis.
+            </p>
+        </section>
+
+        <section id="skills" class="mb-16 md:mb-24">
+            <h2 class="text-3xl font-bold text-center mb-10 text-gray-800">Core Competencies</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                    <h3 class="text-xl font-semibold mb-3 text-blue-700">Analytical & Financial Skills</h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">✓</span>Financial Modeling</li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">✓</span>Valuation Methodologies</li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">✓</span>Data Analysis & Market Research</li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">✓</span>Strategic & Technical Analysis</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                    <h3 class="text-xl font-semibold mb-3 text-blue-700">Software & Tools</h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">✓</span>MS Excel (Advanced)</li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">✓</span>Python for Data Analysis</li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">✓</span>SQL for Database Querying</li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">✓</span>Problem-Solving Frameworks</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="mb-16 md:mb-24">
+            <h2 class="text-3xl font-bold text-center mb-10 text-gray-800">Relevant Projects</h2>
+             <div class="space-y-12">
+                <div class="bg-white p-8 rounded-lg shadow-sm border border-gray-200">
+                    <h3 class="text-2xl font-semibold mb-4 text-gray-800">Tata Steel Valuation Model</h3>
+                    <p class="mb-6 text-gray-600">This project demonstrates a comprehensive approach to corporate valuation, applying core financial methodologies to a real-world company. The goal was to determine Tata Steel's intrinsic value using both absolute and relative valuation techniques.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                        <div>
+                            <p class="mb-4"><strong class="font-semibold text-gray-700">My Role:</strong> I managed the entire valuation process, from data collection and financial forecasting to sensitivity analysis and final presentation. This involved building a detailed Discounted Cash Flow (DCF) model and comparing it against industry multiples (EV/EBITDA, P/E).</p>
+                             <p><strong class="font-semibold text-gray-700">Impact:</strong> The final model delivered a robust valuation framework, providing a clear enterprise and equity value range. The football field chart below visualizes the different valuation outputs, offering a consolidated, data-driven perspective for investment decision-making.</p>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="valuationChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-lg shadow-sm border border-gray-200">
+                    <h3 class="text-2xl font-semibold mb-4 text-gray-800">Independent Financial Valuation Projects</h3>
+                    <p class="text-gray-600">To deepen my practical skills, I undertook several self-directed valuation projects on publicly listed companies. These exercises were crucial for bridging the gap between theoretical knowledge and practical application.</p>
+                    <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                             <h4 class="font-semibold text-blue-800">DCF Modeling</h4>
+                             <p class="text-sm text-blue-700">Built multi-year cash flow projections.</p>
+                        </div>
+                         <div class="bg-blue-50 p-4 rounded-lg">
+                             <h4 class="font-semibold text-blue-800">Relative Valuation</h4>
+                             <p class="text-sm text-blue-700">Analyzed market multiples and peer groups.</p>
+                        </div>
+                         <div class="bg-blue-50 p-4 rounded-lg">
+                             <h4 class="font-semibold text-blue-800">Equity Research</h4>
+                             <p class="text-sm text-blue-700">Prepared detailed valuation reports.</p>
+                        </div>
+                    </div>
+                     <p class="mt-6 text-gray-600"><strong class="font-semibold text-gray-700">Impact:</strong> These projects solidified my financial modeling skills and honed my ability to derive clear, actionable insights from complex financial data. They were instrumental in developing the structured analytical approach I learned in software engineering and applying it to finance.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience">
+             <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Career & Education Journey</h2>
+            <div class="relative pl-12">
+                <div class="timeline-line"></div>
+                <div class="space-y-12">
+                    <div class="relative timeline-item">
+                        <h4 class="font-semibold text-lg text-gray-700">Associate Infra Engineer</h4>
+                        <p class="text-sm text-blue-600 font-medium">Mphasis Limited | Feb 2022 – May 2023</p>
+                        <p class="mt-2 text-gray-600">Managed end-to-end system patching, analyzed infrastructure incidents, and collaborated with cross-functional teams to enhance security and stability.</p>
+                    </div>
+                    <div class="relative timeline-item">
+                        <h4 class="font-semibold text-lg text-gray-700">Bachelor of Technology, ECE</h4>
+                        <p class="text-sm text-blue-600 font-medium">Guru Gobind Singh Indraprastha University | Graduated 2021</p>
+                        <p class="mt-2 text-gray-600">Developed a strong foundation in analytical thinking, algorithms, and systems engineering.</p>
+                    </div>
+                    <div class="relative timeline-item">
+                        <h4 class="font-semibold text-lg text-gray-700">Advanced Web Development Workshop</h4>
+                        <p class="text-sm text-blue-600 font-medium">Guru Tegh Bahadur Institute of Technology | Jan–Feb 2020</p>
+                        <p class="mt-2 text-gray-600">Gained hands-on experience in collaborative project-based development environments.</p>
+                    </div>
+                     <div class="relative timeline-item">
+                        <h4 class="font-semibold text-lg text-gray-700">Executive Member, Cultural Club</h4>
+                        <p class="text-sm text-blue-600 font-medium">Guru Gobind Singh Indraprastha University | May 2019</p>
+                        <p class="mt-2 text-gray-600">Organized and managed large-scale events, leading initiatives to enhance student engagement.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer class="bg-gray-800 text-white mt-20">
+        <div class="container mx-auto py-8 px-6 text-center">
+            <p class="mb-2">Thank you for considering my application.</p>
+            <p class="text-sm text-gray-400">Yogesh Aithani | yogesh_aithani@outlook.com</p>
+        </div>
+    </footer>
+
+    <script>
+        const ctx = document.getElementById('valuationChart').getContext('2d');
+        const valuationChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['DCF Analysis', 'EV/EBITDA Multiple', 'P/E Multiple'],
+                datasets: [{
+                    label: 'Valuation Range (in ₹ Crores)',
+                    data: [480000, 550000, 520000],
+                    backgroundColor: [
+                        'rgba(59, 130, 246, 0.6)',
+                        'rgba(34, 197, 94, 0.6)',
+                        'rgba(249, 115, 22, 0.6)'
+                    ],
+                    borderColor: [
+                        'rgba(59, 130, 246, 1)',
+                        'rgba(34, 197, 94, 1)',
+                        'rgba(249, 115, 22, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                indexAxis: 'y',
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    title: {
+                        display: true,
+                        text: 'Tata Steel - Football Field Valuation',
+                        font: {
+                            size: 16
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.dataset.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                if (context.parsed.x !== null) {
+                                    label += new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(context.parsed.x);
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value, index, values) {
+                                return '₹' + (value / 100000).toFixed(1) + 'L';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
